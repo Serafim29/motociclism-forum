@@ -1,0 +1,16 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Visual Studio Code
+.vscode/
+
+# Binaries and build outputs
+bin/
+obj/
+*.dll
+*.exe
+
+# Docker
+docker-compose.override.yml
