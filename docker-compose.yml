@@ -1,0 +1,30 @@
+services:
+  web:
+    container_name: web_app
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    ports:
+      - "5001:80"
+    volumes:
+      - ./WebApp:/app
+    working_dir: /app
+    command: dotnet watch run --urls http://+:80
+    environment:
+      - ConnectionStrings__Default=Host=db;Port=5432;Database=motociclism_forum;Username=serafim;Password=serafim
+    depends_on:
+      - db
+
+  db:
+    container_name: postgress_db
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: serafim
+      POSTGRES_PASSWORD: serafim
+      POSTGRES_DB: motociclism_forum
+    ports:
+      - "5442:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:

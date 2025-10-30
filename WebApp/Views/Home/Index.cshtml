@@ -1,0 +1,91 @@
+﻿@model WebApp.Models.ViewModels.HomeViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+
+    var categories = ViewBag.categories as List<Category>;
+    var posts = ViewBag.posts as List<Post>;
+}
+
+<div>
+    <h2>Add Post</h2>
+    <form asp-controller="Post" asp-action="Add" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group mb-3">
+            <label>Category</label>
+            <select class="form-select" asp-for="Post.CategoryId">
+                @foreach (var category in categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </select>
+        </div>
+        <span asp-validation-for="Post.CategoryId" class="text-danger"></span>
+
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" asp-for="Post.Title" placeholder="Title">
+            <label asp-for="Post.Title">Title</label>
+        </div>
+        <span asp-validation-for="Post.Title" class="text-danger"></span>
+
+        <div class="form-group mb-3">
+            <label asp-for="Post.Content">Content</label>
+            <textarea class="form-control" asp-for="Post.Content" rows="3"></textarea>
+        </div>
+        <span asp-validation-for="Post.Content" class="text-danger"></span>
+
+        <button type="submit" class="btn btn-primary w-100">Add Post</button>
+    </form>
+
+    <div class="mt-5">
+        <h2>Posts</h2>
+
+        <div class="d-flex flex-column gap-1">
+            @foreach (var post in posts)
+            {
+                <div>
+                    <div class="card mb-2">
+                        <div class="card-body">
+                            <h5 class="card-title">@post.Title</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">@post.Category.Name</h6>
+                            <p class="card-text">@post.Content</p>
+                            <p><span class="p-1 bg-secondary text-light rounded">@post.User.Login</span></p>
+                        </div>
+                    </div>
+
+                    <h4>Add Comment</h4>
+                    <form class="mb-2" asp-controller="Comment" asp-action="Add" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="Comment.PostId" value="@post.Id">
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Comment.Content">Content</label>
+                            <textarea class="form-control" asp-for="Comment.Content" rows="3"></textarea>
+                        </div>
+                        <span asp-validation-for="Comment.Content" class="text-danger"></span>
+
+                        <span asp-validation-for="Comment.PostId" class="text-danger"></span>
+
+                        <button type="submit" class="btn btn-outline-primary w-100">Add Comment</button>
+                    </form>
+
+                    @if (post.Comments.Count > 0)
+                    {
+                        <h5>Comments: (@post.Comments.Count)</h5>
+                        <div class="mb-5">
+                            @foreach (var comment in post.Comments)
+                            {
+                                <div class="border rounded p-2 mb-1">
+                                    <p><span class="p-1 bg-secondary text-light rounded">@comment.User.Login</span></p>
+                                    <p>@comment.Content</p>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

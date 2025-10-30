@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Logout";
+}
+
+<div class="d-flex flex-column justify-content-center align-items-center">
+    <h1 class="display-5 fw-bold text-center mb-4">Logout</h1>
+
+    <form class="w-50" asp-controller="Auth" asp-action="LogoutPost" method="post">
+        @Html.AntiForgeryToken()
+
+        <button type="submit" class="btn btn-danger w-100">Logout</button>
+    </form>
+</div>

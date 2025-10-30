@@ -1,0 +1,7 @@
+@model IEnumerable<Category>
+<h1>Categories</h1>
+
+@foreach (var cat in Model)
+{
+<li>@cat.Name</li>
+}
